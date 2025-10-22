@@ -15,6 +15,22 @@
 
 const petJudger = (petBreed, petName) => {
   // Your code here
+  if (petBreed === undefined || petName === undefined) {
+    console.log("Missing information. Please provide a valid pet.")
+    return;
+  }
+  const breed = petBreed.toLowerCase()
+  if (breed === 'dog') {
+    console.log(`I love dogs! ${petName} is so cute!`);
+  } else if (breed === 'cat') {
+    console.log(`I love cats! ${petName} is so cute!`);
+  } else if (breed === 'turtle') {
+    console.log(`Who doesn't love a good turtle? ${petName} is the tops.`);
+  } else if (breed === 'snake') {
+    console.log(`Not a fan, please take ${petName} and leave.`)
+  } else {
+    console.log(`What an...interesting pet.`);
+  }
 };
 
 // ============================================
@@ -23,6 +39,9 @@ const petJudger = (petBreed, petName) => {
 
 const loopFromOneUpToAnother = (firstNum, secondNum) => {
   // Your code here
+  for (let i = firstNum; i < secondNum; i++) {
+    console.log(i);
+  }
 };
 
 // ============================================
@@ -31,6 +50,9 @@ const loopFromOneUpToAnother = (firstNum, secondNum) => {
 
 const shoutEveryLetterForLoop = (str) => {
   // Your code here
+  for (const string of str) {
+    console.log(string.toUpperCase() + '!');
+  }
 };
 
 // ============================================
@@ -39,6 +61,22 @@ const shoutEveryLetterForLoop = (str) => {
 
 const letterCaseCounts = (str) => {
   // Your code here
+  const chars = {
+    lowercase: 0,
+    uppercase: 0,
+    neither: 0,
+  }
+  for (let i = 0; i < str.length; i++) {
+    let charCode = str.charCodeAt(i);
+    if (charCode <= 122 && charCode >= 97) {
+      chars.lowercase++;
+    } else if (charCode <= 90 && charCode >= 65) {
+      chars.uppercase++;
+    } else {
+      chars.neither++
+    }
+  }
+  return chars;
 };
 
 // ============================================
@@ -47,6 +85,13 @@ const letterCaseCounts = (str) => {
 
 const getNamesOfGreedyGnomes = (gnomes) => {
   // Your code here
+  let greedyGnomes = []
+  for (const gnome of gnomes) {
+    if (gnome.stolenDecorations.length > 1) {
+      greedyGnomes.push(gnome.name);
+    }
+  }
+  return greedyGnomes;
 };
 
 // ============================================
