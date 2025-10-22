@@ -20,7 +20,7 @@
   - The bugs you found (what's wrong and why)
   - The fixes you implemented
 
-  ADD YOUR LOOM LINK HERE: __________
+  ADD YOUR LOOM LINK HERE: https://www.loom.com/share/18cab54cb6cf48b08b64cf8a39e7b754
 */
 
 const players = [
@@ -31,43 +31,40 @@ const players = [
 ];
 
 const increaseScore = (name) => {
-  for (let i = 0; i <= players.length; i++) {
-    if (players[i].name = name) {
-      players[i].score += 1;
+  for (const key of players) {
+    if (key.name === name) {
+      key.score++;
     }
   }
 }
 
 const decreaseScore = (name) => {
-  for (let i = 0; i < players.length; i++) {
-    if (players[i].name === name) {
-      players[i].score -= 1;
+  for (const key of players) {
+    if (key.name === name && key.score > 0) {
+      key.score--;
     }
-  }
-}
-
-const resetAllScores = () => {
-  for (let i = 0; i < players.length; i++) {
-    let player = players[i];
-    resetSingleScore(player);
   }
 }
 
 const resetSingleScore = (player) => {
-  score = 0;
+  player.score = 0;
+}
+
+const resetAllScores = () => {
+  for (const key of players) {
+    resetSingleScore(key);
+  }
 }
 
 const getTopScorer = () => {
-  let maxScore = -Infinity;
+  let maxScore = 0;
   let topPlayer;
-
-  for (let i = 0; i < players.length; i++) {
-    if (players[i].score > maxScore) {
-      maxScore = players[i].score;
-      topPlayer = players[i].name;
+  for (const key of players) {
+    if (key.score > maxScore) {
+      maxScore = key.score;
+      topPlayer = key.name;
     }
   }
-
   return topPlayer;
 }
 

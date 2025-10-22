@@ -7,25 +7,115 @@ Write your responses directly in this file. Follow markdown formatting guideline
 ## Section 1: Short Response
 
 ### Question 1
+For this question the `currentStatus` variable is created inside the if statement which makes a **reference error** when we try to access it outside of the if statement. To avoid this error we can just create the variable before the if statement, set a value inside the if statement and print it after the if statement.
 
 
 ### Question 2
-
+For this question we first set the `bestPlayer` to an object with the `name` property to Lebron James. Then we copy the memory address to the variable `theGOAT`, but we then change the `name` property to Michael Jordan in the bestPlayer variable. However, since theGOAT variable is just a copy of the memory address of bestPlayer they share the same object, so both of them would have "Michael Jordan" as their objects name properties value.
 
 ### Question 3
+This would cause and print an error because although theHustler in the shoutout function is in another scope, theHustler before it is a global const variable which cannot be changed. So, `const theHustler = 'Paul';` is not a valid assignement. It would be better to rename the variable.
 
 
 ### Question 4
+According to [MDN Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters) **rest parameters** are a way for us to allow a function to take an indefinite number of arguements as an array. They also go ahead and say that functions can only have one **rest parameter**, and must be the last parameter in a function.
+
+To signify a rest parameter you have to use the ... notation as a prefix. This is a very helpful tool, as it allows users and developers the ability to have varying numbers of inputs, and allow our functions the capability to do so. 
+
+Here is an example of rest parameters helping us to find sums of more than one parameter:
+
+```javascript
+const sum = (...nums) => {
+    let total = 0;
+    for (const num of nums) {
+        total += num;
+    }
+    return total;
+}
+
+console.log(sum(1, 2, 10)); // 13
+console.log(sum(5)); // 5
+console.log(sum(100, 200, 800, 1, 1, 1)); // 1103;
+```
 
 
 ### Question 5
+A scope is a way for us to have context in our code from what is being executed. This would allow some code or expressions to be refrenced and some unable to be refrenced. Scopes can also have a heriarchy according to MDN Docs, so there can be a child scope and a parent scope, the child can access the parents scope but the parent cannot access the childs scope. 
+
+Think of it as your home and the neighbourhood your in, you and only you in your neighbourhood has acces to your home, but you all share the neighbourhood, the parks etc. Its kind of like that, where you may have something others cannot access but you have things you can access from the community. You can even affect those things in your community or change them, but others cannot access or change your home.
+
+```javascript
+let park = 'park'
+
+const myHome = () => {
+    let myBackYard = 'myBackYard';
+    console.log(myBackYard); // 'myBackYard'
+    console.log(park); // 'park'
+    park = 'community park';
+}
+
+myBackYard = 'everyones backyard'; // error
+console.log(park); // 'community park'
+console.log(myBackYard); // error
+```
 
 
 ### Question 6
+Modules are basically like javascript code that we can borrow from other developers. These are like open source libraries that make coding a bit easier, simplifying our code and reducing the amount of code we have to write. These modules are time solving solutions to code that "repeats", so we import it so it doesnt have to.
+
+```javascript
+const prompt = require('prompt-sync'); // import prompt-sync
+
+const name = prompt('Choose a name'); // using import
+```
+This is an import and a use of the module prompt sync.
+
+```javascript 
+const madlib = (name, verb, quantity, item, newItem, isHappy) => {
+  console.log(`There once was a man named ${name}.`);
+  console.log(`Every day he would ${verb} with his ${quantity} ${item}s`);
+
+  if (isHappy) {
+    console.log(`But then, he found a ${newItem} and everything changed!`);
+  } else {
+    console.log(`But then, a ${newItem} took over his life and he couldn't ${verb} again!`);
+  }
+
+  console.log("The end.")
+}
+
+module.exports = madlibs; //default export
+```
+
+This is the exporting of a function called madlibs, and it is only one export so it is a default export.
 
 
 ### Question 7
+This function will return `['apple', 'banana', 'cherry']` to the variable fruitsMinusOne and fruits will remain `['apple', 'banana', 'cherry', 'date']`. 
+
+The function used the ... spread operator which allows us to create a copy of the array. This function is pure entirely because it copies the elements from the original array and recreates the given array with a change but leaves the original unmutated or unchanged. 
+
+This is important because we will still have the original array in case we need to access the removed element for example. 
 
 
 ### Question 8
 
+For a whole shopping cart or only one item I would use a object and maybe a combination of arrays. This is because it can hold multiple of the same item, multiple other items, the prices, the totals, etc.
+
+Heres an example of what I mean:
+
+```javascript
+const shoppingCart = {
+    items : [{
+        item: 'apple',
+        price: '0.69',
+    }]
+    subtotal: '0.69',
+    tax: '0.21',
+    total: '1.00'
+}
+
+console.log(shoppingCart.items) // {item:'apple,price'0.69'}
+```
+
+This object allows us to have more details in our data and allows us to use or access them as well using dot notation or bracket notation. It even allows us to easily add and delete from the object as well. 
