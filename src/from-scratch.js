@@ -16,7 +16,7 @@
 const petJudger = (petBreed, petName) => {
   // Your code here
   if (petBreed === undefined || petName === undefined) {
-    console.log("Missing information. Please provide a valid pet.")
+    console.log('Missing information. Please provide a valid pet.')
     return;
   }
   const breed = petBreed.toLowerCase()
@@ -51,7 +51,7 @@ const loopFromOneUpToAnother = (firstNum, secondNum) => {
 const shoutEveryLetterForLoop = (str) => {
   // Your code here
   for (const string of str) {
-    console.log(string.toUpperCase() + '!');
+    console.log(`${string.toUpperCase()}!`);
   }
 };
 
@@ -67,7 +67,7 @@ const letterCaseCounts = (str) => {
     neither: 0,
   }
   for (let i = 0; i < str.length; i++) {
-    let charCode = str.charCodeAt(i);
+    const charCode = str.charCodeAt(i);
     if (charCode <= 122 && charCode >= 97) {
       chars.lowercase++;
     } else if (charCode <= 90 && charCode >= 65) {
@@ -85,7 +85,7 @@ const letterCaseCounts = (str) => {
 
 const getNamesOfGreedyGnomes = (gnomes) => {
   // Your code here
-  let greedyGnomes = []
+  const greedyGnomes = []
   for (const gnome of gnomes) {
     if (gnome.stolenDecorations.length > 1) {
       greedyGnomes.push(gnome.name);

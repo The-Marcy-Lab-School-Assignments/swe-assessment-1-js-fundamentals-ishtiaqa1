@@ -20,7 +20,7 @@
   - The bugs you found (what's wrong and why)
   - The fixes you implemented
 
-  ADD YOUR LOOM LINK HERE: https://www.loom.com/share/f19450d47cd04873860348b45e4b722c
+  ADD YOUR LOOM LINK HERE: https://www.loom.com/share/18cab54cb6cf48b08b64cf8a39e7b754
 */
 
 const players = [
@@ -30,47 +30,41 @@ const players = [
   { name: 'Morgan', score: 0 },
 ];
 
-
 const increaseScore = (name) => {
-  for (const key of players) { 
-    if (key.name === name) { // === not =
-      key.score++; 
+  for (const key of players) {
+    if (key.name === name) {
+      key.score++;
     }
   }
 }
 
 const decreaseScore = (name) => {
-  for (const key of players) { 
-    if (key.name === name && key.score > 0) { // made sure 
-      key.score--;                            //not to decrement 0
+  for (const key of players) {
+    if (key.name === name && key.score > 0) {
+      key.score--;
     }
   }
 }
 
+const resetSingleScore = (player) => {
+  player.score = 0;
+}
 
 const resetAllScores = () => {
-  for (key of players) {
+  for (const key of players) {
     resetSingleScore(key);
   }
 }
 
-
-const resetSingleScore = (player) => {
-  player.score = 0; // not accessing the object
-}
-
-
 const getTopScorer = () => {
-  let maxScore = 0; // change to zero
+  let maxScore = 0;
   let topPlayer;
-
   for (const key of players) {
     if (key.score > maxScore) {
       maxScore = key.score;
       topPlayer = key.name;
     }
   }
-
   return topPlayer;
 }
 
